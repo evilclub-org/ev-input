@@ -55,7 +55,7 @@ func oldGallery(t *testing.T) string {
 			args = append(args, oct, oct)
 		}
 		if strings.Contains(q, "INTO votes") {
-			args = []any{nov}
+			args = []any{nov * 1e9} // the old gallery stored vote times in nanoseconds
 		}
 		if _, err := db.Exec(q, args...); err != nil {
 			t.Fatal(err)
@@ -351,5 +351,14 @@ func TestStartAndAbout(t *testing.T) {
 	}
 	if strings.Join(names, " ") != "evil-input/index.html evil-input/README.md evil-input/SHIP_CHECKLIST.md" {
 		t.Errorf("zip holds %v", names)
+	}
+}
+
+func TestOldTime(t *testing.T) {
+	want := time.Date(2026, 11, 25, 19, 30, 0, 0, time.UTC)
+	for _, n := range []int64{want.Unix(), want.UnixMilli(), want.UnixMicro(), want.UnixNano()} {
+		if got := oldTime(n); !got.Equal(want) {
+			t.Errorf("oldTime(%d) = %v", n, got)
+		}
 	}
 }

@@ -220,13 +220,27 @@ func importGallery(dir, path string) error {
 	old.QueryRow(`SELECT min(created_at) FROM submissions`).Scan(&from)
 	old.QueryRow(`SELECT max(created_at) FROM votes`).Scan(&to)
 	if from.Valid {
-		db.setMeta("from", time.Unix(from.Int64, 0).UTC().Format(time.DateOnly))
+		db.setMeta("from", oldTime(from.Int64).Format(time.DateOnly))
 	}
 	if to.Valid {
-		db.setMeta("to", time.Unix(to.Int64, 0).UTC().Format(time.DateOnly))
+		db.setMeta("to", oldTime(to.Int64).Format(time.DateOnly))
 	}
 	fmt.Printf("imported %d projects, %d with a final place\n", len(list), rank)
 	return nil
+}
+
+// oldTime reads the old gallery's timestamps: seconds everywhere, except votes, which it
+// stored in nanoseconds (time.Now().UnixNano()). Milliseconds and microseconds too, to be safe.
+func oldTime(n int64) time.Time {
+	switch {
+	case n > 1e17:
+		return time.Unix(0, n).UTC()
+	case n > 1e14:
+		return time.UnixMicro(n).UTC()
+	case n > 1e11:
+		return time.UnixMilli(n).UTC()
+	}
+	return time.Unix(n, 0).UTC()
 }
 
 // firstName is the first word of the name the gallery showed: enough to recognise your own
