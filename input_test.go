@@ -173,7 +173,7 @@ func TestImport(t *testing.T) {
 	if got[13].LiveURL != "" || got[12].Hidden != "admin" {
 		t.Errorf("never deployed keeps no link (%q); hidden stays hidden (%q)", got[13].LiveURL, got[12].Hidden)
 	}
-	if ran := ta.ran(); ran != "16 Oct – 15 Nov 2026" {
+	if ran := ta.ran(); ran != "15 Nov 2026" {
 		t.Errorf("ran = %q", ran)
 	}
 }
@@ -360,5 +360,19 @@ func TestOldTime(t *testing.T) {
 		if got := oldTime(n); !got.Equal(want) {
 			t.Errorf("oldTime(%d) = %v", n, got)
 		}
+	}
+}
+
+func TestMostCommonDay(t *testing.T) {
+	at := func(d, h int) int64 { return time.Date(2026, 11, d, h, 0, 0, 0, time.UTC).UnixNano() }
+	// an evening of votes, and one straggler two days later
+	if got := mostCommonDay([]int64{at(25, 17), at(25, 18), at(25, 18), at(27, 9)}); got != "2026-11-25" {
+		t.Errorf("got %s", got)
+	}
+	if got := mostCommonDay([]int64{at(26, 1), at(25, 1)}); got != "2026-11-25" {
+		t.Errorf("a tie goes to the earlier day, got %s", got)
+	}
+	if got := mostCommonDay(nil); got != "" {
+		t.Errorf("no stamps, got %q", got)
 	}
 }

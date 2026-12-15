@@ -215,18 +215,51 @@ func importGallery(dir, path string) error {
 		return err
 	}
 
-	// when it ran: first submission to last vote
-	var from, to sql.NullInt64
-	old.QueryRow(`SELECT min(created_at) FROM submissions`).Scan(&from)
-	old.QueryRow(`SELECT max(created_at) FROM votes`).Scan(&to)
-	if from.Valid {
-		db.setMeta("from", oldTime(from.Int64).Format(time.DateOnly))
+	// When it ran: the day most votes were cast (input was one evening; a straggler voting
+	// days later shouldn't stretch it), or the day most projects came in if nobody voted.
+	day := busiestDay(old, `SELECT created_at FROM votes`)
+	if day == "" {
+		day = busiestDay(old, `SELECT created_at FROM submissions`)
 	}
-	if to.Valid {
-		db.setMeta("to", oldTime(to.Int64).Format(time.DateOnly))
+	if day != "" {
+		db.setMeta("from", day)
+		db.setMeta("to", day)
 	}
 	fmt.Printf("imported %d projects, %d with a final place\n", len(list), rank)
 	return nil
+}
+
+// busiestDay is the UTC date that most of the query's timestamps fall on, "" if none.
+func busiestDay(old *sql.DB, query string) string {
+	rows, err := old.Query(query)
+	if err != nil {
+		return ""
+	}
+	defer rows.Close()
+	var stamps []int64
+	for rows.Next() {
+		var n int64
+		if rows.Scan(&n) == nil {
+			stamps = append(stamps, n)
+		}
+	}
+	return mostCommonDay(stamps)
+}
+
+// mostCommonDay picks the date most stamps fall on; a tie goes to the earlier date.
+func mostCommonDay(stamps []int64) string {
+	count := map[string]int{}
+	best := ""
+	for _, n := range stamps {
+		d := oldTime(n).Format(time.DateOnly)
+		count[d]++
+	}
+	for d, c := range count {
+		if best == "" || c > count[best] || c == count[best] && d < best {
+			best = d
+		}
+	}
+	return best
 }
 
 // oldTime reads the old gallery's timestamps: seconds everywhere, except votes, which it
