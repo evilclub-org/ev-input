@@ -3,7 +3,7 @@ module github.com/evilclub-org/ev-input
 go 1.26.0
 
 require (
-	github.com/evilclub-org/kit v0.1.2
+	github.com/evilclub-org/kit v0.1.4
 	modernc.org/sqlite v1.64.0
 )
 
