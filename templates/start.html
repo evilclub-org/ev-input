@@ -1,0 +1,117 @@
+{{define "main"}}
+{{with .Data}}
+<p class="k-prompt">cat start-here</p>
+<h1>start here</h1>
+<p class="k-lead">One evil input, 800 × 400 pixels, online with GitHub Pages. All in your browser: no git, no terminal.</p>
+
+<p class="k-note">This is the guide as everyone used it on the day. input is over: submitting and voting are closed. The starter still works if you want to make one anyway.</p>
+
+<p><b>You needed</b> a GitHub account (<a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">sign up</a>, free).</p>
+
+<h2>get it online first <span class="k-dim k-small">(~5 min)</span></h2>
+
+<details class="k-fold k-step" open>
+  <summary><span class="k-step-n">1</span> download the starter <span class="k-step-t">1 min</span></summary>
+  <div class="k-fold-body">
+    <p><a class="k-btn" href="{{href "/starter/"}}{{.Zip}}" download>↓ {{.Zip}}</a></p>
+    <p>Unzip it. Inside the <code>evil-input</code> folder: <code>index.html</code> (your project), <code>README.md</code>, <code>SHIP_CHECKLIST.md</code>. Double-click index.html to see the example.</p>
+  </div>
+</details>
+
+<details class="k-fold k-step">
+  <summary><span class="k-step-n">2</span> make a public repo <span class="k-step-t">1 min</span></summary>
+  <div class="k-fold-body">
+    <p>On GitHub: <kbd>+</kbd> (top right) → <kbd>New repository</kbd>.</p>
+    <ul>
+      <li>name: short, lowercase, dashes: <code>evil-volume</code></li>
+      <li><b>Public</b></li>
+      <li>"Add a README": <b>off</b></li>
+    </ul>
+    <p>→ <kbd>Create repository</kbd></p>
+  </div>
+</details>
+
+<details class="k-fold k-step">
+  <summary><span class="k-step-n">3</span> upload the three files <span class="k-step-t">1 min</span></summary>
+  <div class="k-fold-body">
+    <p>On the empty repo page click <kbd>uploading an existing file</kbd>, drag in the <b>three files</b>, then <kbd>Commit changes</kbd>.</p>
+    <p class="k-accent">Drag the files, not the folder. If index.html ends up inside a folder, your site won't find it.</p>
+  </div>
+</details>
+
+<details class="k-fold k-step">
+  <summary><span class="k-step-n">4</span> turn on GitHub Pages <span class="k-step-t">1 min</span></summary>
+  <div class="k-fold-body">
+    <p><kbd>Settings</kbd> → <kbd>Pages</kbd> → Source <kbd>Deploy from a branch</kbd> → Branch <kbd>main</kbd> → <kbd>/ (root)</kbd> → <kbd>Save</kbd>.</p>
+    <p>After a minute or two your site is live at <code>https://<i>username</i>.github.io/<i>repo-name</i>/</code></p>
+    <p class="k-dim">Refresh the Pages settings to see the link. The <kbd>Actions</kbd> tab shows it building.</p>
+  </div>
+</details>
+
+<details class="k-fold k-step">
+  <summary><span class="k-step-n">5</span> submit it now <span class="k-step-t">30 sec</span></summary>
+  <div class="k-fold-body">
+    <p>Paste your link into the gallery, even with the example still in it. It proves everything works. Submitting again later just refreshes it.</p>
+    <p class="k-dim">(Closed now.)</p>
+  </div>
+</details>
+
+<h2>then build <span class="k-dim k-small">(~25 min)</span></h2>
+
+<details class="k-fold k-step">
+  <summary><span class="k-step-n">6</span> make it evil</summary>
+  <div class="k-fold-body">
+    <ul>
+      <li><b>Edit on GitHub:</b> click <code>index.html</code> → ✎ → change → <kbd>Commit changes</kbd>. The live site updates in about a minute.</li>
+      <li><b>Or on your laptop:</b> edit, test by opening the file, then <kbd>Add file</kbd> → <kbd>Upload files</kbd> (same name replaces it).</li>
+      <li>Stay inside <code>#stage</code>: the gallery only shows that 800 × 400 box.</li>
+      <li>Plain HTML, CSS, JS. Extra files (images, sounds) go next to index.html.</li>
+      <li>No mic, camera or pop-ups in the gallery preview. Those still work via "open".</li>
+    </ul>
+    <details class="k-fold k-plain">
+      <summary>need ideas?</summary>
+      <div class="k-fold-body"><p class="k-dim">A volume slider that runs from your mouse · a phone number entered with a slot machine · a password field that rejects vowels · a date picker that moves one day at a time · a brightness control you have to blow on · a time input on a melting clock.</p></div>
+    </details>
+    <details class="k-fold k-plain">
+      <summary>the starter index.html <a href="{{href "/starter/index.html"}}">(plain text)</a></summary>
+      <div class="k-fold-body"><pre class="k-code" data-copy>{{.Index}}</pre></div>
+    </details>
+  </div>
+</details>
+
+<h2>ship it <span class="k-dim k-small">(last 10 min)</span></h2>
+
+<details class="k-fold k-step">
+  <summary><span class="k-step-n">7</span> README, check, submit again</summary>
+  <div class="k-fold-body">
+    <ol>
+      <li>Fill in <code>README.md</code> (✎): what it is, what input it collects, a screenshot or gif, the live link. The gallery shows its first lines.</li>
+      <li>Open your live link in a fresh tab.</li>
+      <li>Submit again to refresh your card.</li>
+    </ol>
+    <details class="k-fold k-plain">
+      <summary>the README template <a href="{{href "/starter/README.md"}}">(plain text)</a></summary>
+      <div class="k-fold-body"><pre class="k-code" data-copy>{{.Readme}}</pre></div>
+    </details>
+  </div>
+</details>
+
+<h2>stuck?</h2>
+<div class="k-faq">
+  <details><summary>my link shows README text or a file list instead of my input</summary>
+    <p>index.html is inside a folder. Upload the three files again at the top of the repo (<kbd>Add file</kbd> → <kbd>Upload files</kbd>).</p></details>
+  <details><summary>my link says 404</summary>
+    <p>Pages is still building (check <kbd>Actions</kbd>, give it two minutes), it isn't switched on (step 4), or the link is mistyped. The repo name is case-sensitive.</p></details>
+  <details><summary>my changes don't show up</summary>
+    <p>Wait a minute after committing, then hard-refresh: <kbd>Cmd/Ctrl + Shift + R</kbd>.</p></details>
+  <details><summary>the gallery says my repo is private</summary>
+    <p><kbd>Settings</kbd> → <kbd>General</kbd> → "Danger Zone" → <kbd>Change visibility</kbd> → public.</p></details>
+  <details><summary>"no README found"</summary>
+    <p>Upload README.md from the starter, or <kbd>Add file</kbd> → <kbd>Create new file</kbd> named README.md, then submit again.</p></details>
+  <details><summary>i'd rather use git</summary>
+    <p>Unzip, <code>cd evil-input &amp;&amp; git init &amp;&amp; git add . &amp;&amp; git commit -m start</code>, push to an empty public repo's <code>main</code>, then step 4.</p></details>
+</div>
+
+<p class="k-solo"><a class="k-btn" href="{{href "/"}}">see what people made</a></p>
+{{end}}
+{{end}}

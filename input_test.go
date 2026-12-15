@@ -1,6 +1,7 @@
 package main
 
 import (
+	"archive/zip"
 	"bytes"
 	"database/sql"
 	"encoding/json"
@@ -294,7 +295,7 @@ func TestEmptyArchive(t *testing.T) {
 	}
 	defer a.db.db.Close()
 	h := a.routes()
-	for _, path := range []string{"/events/input/", "/events/input/board", "/_event/entries"} {
+	for _, path := range []string{"/events/input/", "/events/input/board", "/events/input/about", "/events/input/start", "/_event/entries"} {
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, httptest.NewRequest("GET", path, nil))
 		body, _ := io.ReadAll(w.Body)
@@ -312,5 +313,43 @@ func TestPlace(t *testing.T) {
 		if got := (project{Rank: n}).Place(); got != want {
 			t.Errorf("Place(%d) = %q", n, got)
 		}
+	}
+}
+
+func TestStartAndAbout(t *testing.T) {
+	ta := newTestApp(t)
+	start := ta.get("", "/events/input/start")
+	if start.Code != 200 || !strings.Contains(start.Body.String(), "evil-input.zip") || !strings.Contains(start.Body.String(), "submitting and voting are closed") {
+		t.Errorf("start = %d", start.Code)
+	}
+	about := ta.get("", "/events/input/about").Body.String()
+	if !strings.Contains(about, "the knob") || strings.Contains(about, "cheater") {
+		t.Error("about shows the top 3, and nothing hidden")
+	}
+
+	// The starter files: plain text one by one (so index.html never runs on our origin)…
+	for _, f := range starterFiles {
+		w := ta.get("", "/events/input/starter/"+f)
+		if w.Code != 200 || !strings.HasPrefix(w.Header().Get("Content-Type"), "text/plain") {
+			t.Errorf("%s = %d %s", f, w.Code, w.Header().Get("Content-Type"))
+		}
+	}
+	for _, bad := range []string{"main.go", "input.db", "x"} {
+		if w := ta.get("", "/events/input/starter/"+bad); w.Code != 404 {
+			t.Errorf("starter/%s = %d", bad, w.Code)
+		}
+	}
+	// …and together as a zip with an evil-input/ folder, like the old gallery handed out.
+	w := ta.get("", "/events/input/starter/evil-input.zip")
+	zr, err := zip.NewReader(bytes.NewReader(w.Body.Bytes()), int64(w.Body.Len()))
+	if err != nil || w.Header().Get("Content-Type") != "application/zip" {
+		t.Fatalf("zip: %v %s", err, w.Header().Get("Content-Type"))
+	}
+	var names []string
+	for _, f := range zr.File {
+		names = append(names, f.Name)
+	}
+	if strings.Join(names, " ") != "evil-input/index.html evil-input/README.md evil-input/SHIP_CHECKLIST.md" {
+		t.Errorf("zip holds %v", names)
 	}
 }

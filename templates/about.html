@@ -1,0 +1,53 @@
+{{define "main"}}
+{{with .Data}}
+<p class="k-prompt">man input</p>
+<h1>about input</h1>
+<p class="k-lead">A 45-minute hackathon. Everyone built one <b>evil input</b> (a text box, a volume control, a phone number field, a brightness slider, a time picker…) made deliberately awful, inside an 800 × 400 box. Then they shipped it to GitHub Pages, everyone voted, and the winner was revealed.</p>
+
+{{if .Projects}}
+<div class="k-tiles">
+  {{with .Ran}}<div class="k-tile"><div class="k-tile-label">when</div><div class="k-tile-value">{{.}}</div></div>{{end}}
+  <div class="k-tile"><div class="k-tile-label">projects</div><div class="k-tile-value">{{.Projects}}</div></div>
+  <div class="k-tile"><div class="k-tile-label">ranked by votes</div><div class="k-tile-value">{{.Ranked}}</div></div>
+</div>
+{{end}}
+
+{{if .Top}}
+<h2>top {{len .Top}}</h2>
+<div class="k-rows">
+{{- range .Top}}
+  <div class="k-row when">
+    <span class="k-accent">#{{.Rank}}</span>
+    <span><a href="{{href "/p/"}}{{.ID}}">{{.Title}}</a> <span class="k-dim">by {{if .Handle}}<a href="/members/{{.Handle}}">{{.By}}</a>{{else}}{{.By}}{{end}}</span></span>
+  </div>
+{{- end}}
+</div>
+<p><a href="{{href "/board"}}">the whole leaderboard ›</a></p>
+{{end}}
+
+<h2>the rules</h2>
+<ul>
+  <li>One evil input, inside the 800 × 400 <code>#stage</code>: that box is all the gallery shows.</li>
+  <li>Plain HTML, CSS and JS in a public GitHub repo, live on GitHub Pages.</li>
+  <li>A README saying what it is and what input it collects.</li>
+</ul>
+
+<h2>how the 45 minutes went</h2>
+<div class="k-rows">
+  <div class="k-row when"><span class="k-dim">0:00</span><span>Intro, then everyone put a blank page online together, so nobody fought GitHub Pages at the end.</span></div>
+  <div class="k-row when"><span class="k-dim">0:05</span><span>Build. 25 minutes.</span></div>
+  <div class="k-row when"><span class="k-dim">0:30</span><span>Ship: push, check the live page opens, submit again.</span></div>
+  <div class="k-row when"><span class="k-dim">0:40</span><span>Vote, then reveal the leaderboard.</span></div>
+</div>
+<p><a href="{{href "/start"}}">the guide everyone followed ›</a></p>
+
+<h2>the voting</h2>
+<p>Two projects side by side: run both, pick the more evil one, or "can't decide". Nobody got their own project or the same pair twice. Every vote moved both projects' chess-style rating; everyone started at 1000.</p>
+
+<h2>this archive</h2>
+<ul>
+  <li>The projects, the final ratings and each maker's first name are kept. Emails, votes and logins are not.</li>
+  <li>Made one? <a href="/login">Log in</a> with the email you used for input, and it shows up as yours, on your portfolio too. You can hide it from its page.</li>
+</ul>
+{{end}}
+{{end}}

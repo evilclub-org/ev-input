@@ -31,6 +31,7 @@ type app struct {
 	site string // where site listens inside the network, http://site:8080
 	key  string // EVENT_KEY: proves to site that this is the input event
 	web  *http.Client
+	zip  []byte // the starter as evil-input.zip
 }
 
 func main() {
@@ -76,6 +77,9 @@ func newApp(dir string) (*app, error) {
 	if a.key == "" {
 		log.Print("EVENT_KEY is not set: the archive shows, but projects can't find their owners. Add the event in site's admin → events and copy its key here.")
 	}
+	if a.zip, err = zipStarter(); err != nil {
+		return nil, err
+	}
 	tmpl, _ := fs.Sub(templateFS, "templates")
 	a.ui, err = ui.New(ui.Config{Base: a.base}, tmpl, "*.html")
 	return a, err
@@ -90,6 +94,9 @@ func (a *app) routes() http.Handler {
 	mux.HandleFunc("GET "+b, func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, b+"/", http.StatusMovedPermanently) })
 	mux.HandleFunc("GET "+b+"/{$}", a.gallery)
 	mux.HandleFunc("GET "+b+"/board", a.board)
+	mux.HandleFunc("GET "+b+"/start", a.start)
+	mux.HandleFunc("GET "+b+"/starter/{file}", a.starterFile)
+	mux.HandleFunc("GET "+b+"/about", a.about)
 	mux.HandleFunc("GET "+b+"/p/{id}", a.projectPage)
 	mux.HandleFunc("POST "+b+"/p/{id}/hide", a.hide(true))
 	mux.HandleFunc("POST "+b+"/p/{id}/show", a.hide(false))

@@ -14,7 +14,7 @@ func (a *app) page(r *http.Request, title, here string, data any) ui.Page {
 		Title:   title + " · input",
 		Path:    "~" + a.base,
 		Here:    "events",
-		Sub:     []ui.Link{{Text: "gallery", Href: a.base + "/", Key: "g"}, {Text: "leaderboard", Href: a.base + "/board", Key: "l"}},
+		Sub:     []ui.Link{{Text: "gallery", Href: a.base + "/", Key: "g"}, {Text: "leaderboard", Href: a.base + "/board", Key: "l"}, {Text: "start here", Href: a.base + "/start", Key: "s"}, {Text: "about", Href: a.base + "/about", Key: "a"}},
 		SubHere: here,
 		Width:   "wide",
 		Data:    data,
@@ -124,12 +124,15 @@ func (a *app) find(w http.ResponseWriter, r *http.Request) *project {
 	return p
 }
 
-// ran is when input happened, as the import found it: "16 Oct – 15 Nov 2026".
+// ran is when input happened, as the import found it: "25 Nov 2026", or "16 Oct – 15 Nov 2026".
 func (a *app) ran() string {
 	from, err1 := time.Parse(time.DateOnly, a.db.meta("from"))
 	to, err2 := time.Parse(time.DateOnly, a.db.meta("to"))
 	if err1 != nil || err2 != nil {
 		return ""
+	}
+	if from.Equal(to) {
+		return from.Format("2 Jan 2006")
 	}
 	if from.Year() == to.Year() {
 		return from.Format("2 Jan") + " – " + to.Format("2 Jan 2006")

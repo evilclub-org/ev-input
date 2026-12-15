@@ -5,6 +5,8 @@ The evil club's first event, kept as an archive at `/events/input`: tiny evil in
 - **Gallery:** every project in its final order. **Run it** loads the project's live page in an 800×400 frame, only when pressed.
 - **Leaderboard:** the final chess-style ratings (everyone started at 1000), with wins, losses and draws.
 - **Project pages:** the preview, the description, links to the live page and the repo.
+- **Start here:** the old gallery's step-by-step guide as everyone used it on the day, marked as over. The starter downloads as `evil-input.zip` (the same `evil-input/` folder as before), and each file opens as plain text.
+- **About:** what input was, its dates and numbers from the import, the top 3, the rules, how the 45 minutes went, how voting worked, and what this archive keeps.
 - **Claiming:** a project shows its maker's first name, as the old gallery did, until they join the club with the email they used for input. Then it shows their handle, links to their portfolio, and appears on it. Nobody has to do anything by hand.
 - **Hiding:** a project's maker can take it out of the gallery and put it back. Admins can hide any project, and an admin's hiding can only be undone by an admin.
 
@@ -66,6 +68,8 @@ Over the internal network, with `X-Evil-Key: EVENT_KEY`:
 ```
 main.go      settings, routes, headers
 pages.go     gallery, leaderboard, project pages, hiding
+starter.go   start here, about, and the starter files and zip
+starter/     the starter exactly as handed out: index.html, README.md, SHIP_CHECKLIST.md
 club.go      asking site about owners, reporting placings, entries, the import
 store.go     the SQLite schema and every query
 templates/   pages, on the kit's layout; _parts.html has the card and the stage
