@@ -1,0 +1,22 @@
+{{define "head"}}<link rel="stylesheet" href="{{href "/static/input.css"}}?v=1">{{end}}
+{{define "scripts"}}<script src="{{href "/static/input.js"}}?v=1" defer></script>{{end}}
+
+{{/* The 800×400 stage. The frame is made by input.js only when someone presses run, with
+     sandbox="allow-scripts": no same-origin, no top navigation, no forms. */}}
+{{define "stage"}}{{if .LiveURL}}
+<div class="stage" data-src="{{.LiveURL}}" data-title="{{.Title}}">
+  <div class="stage-ph"><button type="button" class="k-btn run" data-sound>▶ run it</button></div>
+</div>
+{{else}}
+<div class="stage"><div class="stage-ph"><p class="k-dim k-small">no live page: GitHub Pages never came up for this one</p></div></div>
+{{end}}{{end}}
+
+{{define "card"}}<article class="k-card{{if .Hidden}} is-hidden{{end}}">
+  {{template "stage" .}}
+  <div class="k-card-body">
+    <h2 class="k-card-title"><a href="{{href "/p/"}}{{.ID}}">{{.Title}}</a></h2>
+    <p class="k-card-by">by {{if .Handle}}<a href="/members/{{.Handle}}">{{.By}}</a>{{else}}{{.By}}{{end}}{{with .Place}} · <span class="k-accent">{{.}}</span>{{end}}{{if .Hidden}} · hidden{{end}}</p>
+    {{if .About}}<p class="k-card-desc">{{.About}}</p>{{else}}<p class="k-card-desc k-dim">no description. mysterious.</p>{{end}}
+    <p class="k-card-links">{{if .LiveURL}}<a href="{{.LiveURL}}" target="_blank" rel="noopener noreferrer">open ↗</a>{{end}}<a href="{{.RepoURL}}" target="_blank" rel="noopener noreferrer">repo ↗</a></p>
+  </div>
+</article>{{end}}

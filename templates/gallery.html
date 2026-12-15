@@ -1,0 +1,18 @@
+{{define "main"}}
+{{with .Data}}
+<p class="k-prompt">ls /events/input</p>
+<h1>input</h1>
+<p>Tiny evil inputs, 800×400 pixels each. Press <b>run it</b> to try one.</p>
+<p class="k-dim">{{with .Ran}}Ran {{.}}. {{end}}Voting is over: this is how it finished{{with .Ranked}}, {{.}} projects ranked by everyone's votes{{end}}.</p>
+{{if .Projects}}
+<div class="k-grid">
+{{- range .Projects}}
+  {{template "card" .}}
+{{- end}}
+</div>
+<p class="k-note">Made one of these? Log in with the email you used for input, and it shows up as yours, on your portfolio too.</p>
+{{else}}
+<p class="k-empty">The archive is empty. It fills from the old gallery: <code>ev-input import gallery.db</code>.</p>
+{{end}}
+{{end}}
+{{end}}

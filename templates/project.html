@@ -1,0 +1,23 @@
+{{define "main"}}
+{{with .Data}}{{with .P}}
+<p class="k-prompt">cat p/{{.ID}}</p>
+<h1>{{.Title}}</h1>
+<p class="k-dim">by {{if .Handle}}<a href="/members/{{.Handle}}">{{.By}}</a>{{else}}{{.By}}{{end}}{{with .Place}} · <span class="k-accent">{{.}} of {{$.Data.Ranked}}</span>{{end}}{{if .Rank}} · rating {{printf "%.0f" .Rating}} · {{.Wins}} won, {{.Losses}} lost, {{.Draws}} drawn{{end}}</p>
+{{with $.Data.Done}}<p class="k-note" role="status">{{if eq . "hidden"}}Hidden: only you{{if not $.Data.Admin}} and admins{{end}} can see it now.{{else}}Back in the gallery.{{end}}</p>{{end}}
+{{if .Hidden}}<p class="k-note">Hidden from the gallery{{if eq .Hidden "admin"}} by an admin{{end}}.</p>{{end}}
+<div class="stage-big">{{template "stage" .}}</div>
+{{if .About}}<p class="about">{{.About}}</p>{{end}}
+<div class="k-actions">
+  {{if .LiveURL}}<a class="k-cmd k-primary" href="{{.LiveURL}}" target="_blank" rel="noopener noreferrer">open live-page</a>{{end}}
+  <a class="k-cmd" href="{{.RepoURL}}" target="_blank" rel="noopener noreferrer">open repo</a>
+</div>
+{{if or (.Mine $.Data.Me) $.Data.Admin}}
+<form class="k-actions" method="post" action="{{href "/p/"}}{{.ID}}/{{if .Hidden}}show{{else}}hide{{end}}">
+  {{if .Hidden}}{{if or $.Data.Admin (eq .Hidden "owner")}}<button class="k-btn">show-in-gallery</button>{{end}}
+  {{else}}<button class="k-btn">hide-from-gallery</button>{{end}}
+</form>
+{{else if not .Handle}}
+<p class="k-small k-dim">Yours? Log in with the email you used for input and it'll say so.</p>
+{{end}}
+{{end}}{{end}}
+{{end}}

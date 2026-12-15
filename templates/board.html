@@ -1,0 +1,23 @@
+{{define "main"}}
+<p class="k-prompt">sort -k rating</p>
+<h1>leaderboard</h1>
+<p class="k-dim">Chess-style ratings from everyone's votes; everyone started at 1000. Final.</p>
+{{if .Data}}
+<table class="k-table">
+  <thead><tr><th class="k-num">#</th><th>project</th><th>by</th><th class="k-num">rating</th><th class="k-num" title="won · lost · drawn">w · l · d</th></tr></thead>
+  <tbody>
+  {{- range .Data}}
+    <tr>
+      <td class="k-num{{if le .Rank 3}} k-accent{{end}}">{{.Rank}}</td>
+      <td><a href="{{href "/p/"}}{{.ID}}">{{.Title}}</a></td>
+      <td>{{if .Handle}}<a href="/members/{{.Handle}}">{{.By}}</a>{{else}}<span class="k-dim">{{.By}}</span>{{end}}</td>
+      <td class="k-num">{{printf "%.0f" .Rating}}</td>
+      <td class="k-num k-dim">{{.Wins}} · {{.Losses}} · {{.Draws}}</td>
+    </tr>
+  {{- end}}
+  </tbody>
+</table>
+{{else}}
+<p class="k-empty">Nothing ranked yet.</p>
+{{end}}
+{{end}}
